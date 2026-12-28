@@ -1,3 +1,7 @@
+---
+layout: default
+---
+
 # The Silent Wheels — NxCTF Writeup
 
 **Category:** Hard Cryptography | **Points:** 950 | **Flag format:** `NxCTF{...}`

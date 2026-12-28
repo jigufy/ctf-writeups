@@ -1,3 +1,7 @@
+---
+layout: default
+---
+
 # The Clockwork Exfiltration — NxCTF Writeup
 
 **Category:** Forensics | **Difficulty:** Hard | **Points:** 748 | **Solves:** 19

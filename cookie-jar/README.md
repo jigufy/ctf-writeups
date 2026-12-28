@@ -1,3 +1,7 @@
+---
+layout: default
+---
+
 # Cookie Jar — Netanix CTF Writeup
 
 **Category:** Web Exploitation | **Target:** `https://i79bad96ddc11.chall.netanixctf.xyz`

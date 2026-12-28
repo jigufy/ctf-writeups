@@ -1,3 +1,7 @@
+---
+layout: default
+---
+
 # COLD OPEN — Netanix CTF Writeup
 
 **Category:** Web Exploitation | **Target:** `https://i18c7517c8e13.chall.netanixctf.xyz`

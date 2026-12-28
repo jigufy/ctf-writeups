@@ -1,3 +1,7 @@
+---
+layout: default
+---
+
 # Echoes in the Archive — Netanix CTF Writeup
 
 **Category:** Misc / Forensics | **Difficulty:** Medium | **Points:** 600 | **Flag format:** `NxCTF{...}`

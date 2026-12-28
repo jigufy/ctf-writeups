@@ -1,3 +1,7 @@
+---
+layout: default
+---
+
 # Operation Lost Himal — Netanix CTF Writeup
 
 **Category:** OSINT

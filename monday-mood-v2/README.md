@@ -1,3 +1,7 @@
+---
+layout: default
+---
+
 # Monday Mood V2 — CTF Writeup
 
 **Category:** Miscellaneous / Steganography / File Carving | **Difficulty:** Medium

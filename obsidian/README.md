@@ -1,3 +1,7 @@
+---
+layout: default
+---
+
 # Obsidian — Reverse Engineering Writeup
 
 **Platform:** NetanixCTF | **Difficulty:** Hard / Reverse Engineering | **Points:** 1000

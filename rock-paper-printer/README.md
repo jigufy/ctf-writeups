@@ -1,3 +1,7 @@
+---
+layout: default
+---
+
 # Rock, Paper, Printer — NxCTF Writeup
 
 **Category:** Reverse Engineering | **Difficulty:** Medium | **Points:** 532 | **Solves:** 18

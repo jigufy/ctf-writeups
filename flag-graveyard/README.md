@@ -1,3 +1,7 @@
+---
+layout: default
+---
+
 # Flag Graveyard — NxCTF Writeup
 
 **Category:** Reverse Engineering | **Difficulty:** Medium | **Points:** 527 | **Solves:** 20

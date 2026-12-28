@@ -1,3 +1,7 @@
+---
+layout: default
+---
+
 # NetaCloud — CTF Technical Writeup
 
 **Category:** Web / PHP Exploitation | **Environment:** PHP 8.2.35 on Debian 12 (Bookworm)

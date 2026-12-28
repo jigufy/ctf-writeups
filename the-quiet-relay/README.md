@@ -1,3 +1,7 @@
+---
+layout: default
+---
+
 # The Quiet Relay — CTF Writeup
 
 **Category:** Digital Forensics / Network Forensics | **Environment:** Garuda Linux

@@ -1,3 +1,7 @@
+---
+layout: default
+---
+
 # Monday Mood — CTF Writeup
 
 **Category:** Miscellaneous / Steganography | **Difficulty:** Easy

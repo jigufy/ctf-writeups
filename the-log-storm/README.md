@@ -1,3 +1,7 @@
+---
+layout: default
+---
+
 # The Log Storm — NxCTF Writeup
 
 **Category:** Forensics | **Difficulty:** Hard | **Points:** 716 | **Solves:** 25

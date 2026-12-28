@@ -1,3 +1,7 @@
+---
+layout: default
+---
+
 # Hadal III: Museum of Things — Netanix CTF Writeup
 
 **Category:** Forensics / Cryptography / Reverse Engineering | **Points:** 600 | **Flag format:** `NxCTF{...}`
