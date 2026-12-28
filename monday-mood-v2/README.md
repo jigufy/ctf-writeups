@@ -6,9 +6,8 @@ title: "Monday Mood V2 — CTF Writeup"
 # Monday Mood V2 — CTF Writeup
 
 **Category:** Miscellaneous / Steganography / File Carving | **Difficulty:** Medium
-**Points:** 470
 
-> **Public edition:** The final flag value and any single command that prints it directly are intentionally withheld. The investigation, explanations, and supporting commands are retained.
+**Flag:** `NxCTF{REDACTED}`
 
 Sequel to [monday-mood](../monday-mood/README.md) — same investigator, same environment.
 
@@ -50,7 +49,23 @@ The appended data was 233 bytes long and began with the signature `50 4B 03 04`,
 
 ## Layer 3 · Carve the Appended ZIP
 
-PNG files are chunk-based. Walk the chunk structure from the PNG signature, accounting for each length field, type, data, and CRC. The appended data begins immediately after the PNG's `IEND` chunk; carve that trailing region and identify its file format before proceeding. Reconstruct the parser yourself rather than relying on a supplied extraction script.
+```python
+import struct
+
+raw = open("final_final_v3.png", "rb").read()
+offset = 8
+
+while offset < len(raw):
+    size = struct.unpack(">I", raw[offset:offset+4])[0]
+    chunk = raw[offset+4:offset+8]
+    offset += 12 + size
+    if chunk == b"IEND":
+        break
+
+zip_data = raw[offset:]
+open("hidden.zip", "wb").write(zip_data)
+print("Extracted ZIP size:", len(zip_data))
+```
 
 The bytes after `IEND` were written to `hidden.zip`. The archive contained `payload.txt` and was password-protected.
 
@@ -60,9 +75,17 @@ The bytes after `IEND` were written to `hidden.zip`. The archive contained `payl
 unzip -P comedy_archive_42 hidden.zip
 ```
 
-The password recovered from the LSB payload successfully unlocked the archive. The extracted text file contained the final value.
+The password recovered from the LSB payload successfully unlocked the archive. The extracted text file contained the final flag.
 
-> The extracted text file contains the final value; the direct display command is omitted.
+```bash
+cat payload.txt
+```
+
+## Recovered Flag
+
+```
+NxCTF{REDACTED}
+```
 
 ## Key Takeaways
 

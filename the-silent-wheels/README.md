@@ -7,7 +7,7 @@ title: "The Silent Wheels — NxCTF Writeup"
 
 **Category:** Hard Cryptography | **Points:** 950 | **Flag format:** `NxCTF{...}`
 
-> **Public edition:** The final flag value and any single command that prints it directly are intentionally withheld. The investigation, explanations, and supporting commands are retained.
+**Flag:** `NxCTF{REDACTED}`
 
 ## 1. Challenge Summary
 
@@ -132,16 +132,16 @@ THE FINAL ARCHIVE FOLLOWS
 The last message decodes to:
 
 ```
-CONGRATULATIONS X THE FLAG IS NXCTF X [final flag material withheld]
+CONGRATULATIONS X THE FLAG IS NXCTF X FIUENBIFUBKNBALKWFDPAWODIJNCJDSWIDI
 ```
 
 Removing the `X` separators and reformatting `NXCTF` to the required format gives:
 
 ```
-[flag withheld]
+NxCTF{REDACTED}
 ```
 
-> The decoded text does not preserve letter case. The final flag material is withheld in this public edition.
+> The decoded text does not preserve letter case, so the flag letters are given as decoded (uppercase). If the platform rejects it, try the lowercase form.
 
 ## 6. Method Summary
 

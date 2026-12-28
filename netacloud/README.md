@@ -5,10 +5,9 @@ title: "NetaCloud — CTF Technical Writeup"
 
 # NetaCloud — CTF Technical Writeup
 
-**Category:** Web | **Difficulty:** Hard
-**Points:** 792
+**Category:** Web / PHP Exploitation | **Environment:** PHP 8.2.35 on Debian 12 (Bookworm)
 
-> **Public edition:** The final flag value and any single command that prints it directly are intentionally withheld. The investigation, explanations, and supporting commands are retained.
+**Flag:** `NxCTF{REDACTED}`
 
 > This report documents the investigation path, the confirmed weaknesses, the exploitation chain, and the final flag retrieval. Secrets such as the recovered administrator token and database password are intentionally omitted from this writeup.
 
@@ -93,7 +92,7 @@ Direct reads of `/flag.txt` failed because the PHP worker ran as UID 33 while th
 Reading `/proc/1/task/1/children` revealed two direct child processes: PIDs 10 and 11. PID 11 was the PHP worker. PID 10 was the important discovery. Its command line was:
 
 ```
-socat UNIX-LISTEN:/run/flag.sock,fork,mode=0666 SYSTEM:[root-only flag read command withheld]
+socat UNIX-LISTEN:/run/flag.sock,fork,mode=0666 SYSTEM:cat /flag.txt
 ```
 
 PID 10 was running as UID 0 and had effective capabilities. The command showed that `socat` was listening on a Unix-domain socket at `/run/flag.sock`, with socket mode `0666`, and that each accepted connection executed `cat /flag.txt` as the root-owned service process.
@@ -115,14 +114,29 @@ The response decoded to `EXISTS=yes` and `READABLE=yes`. This was the decisive c
 
 PHP's `stream_socket_client()` supports Unix-domain sockets. The final payload connected to the exposed socket, read the service response, and Base64-encoded the result so that the output could be reliably extracted from the filter-chain response:
 
-The final payload reaches the local Unix-domain socket at `/run/flag.sock`, reads the service response, and encodes it for transport through the vulnerable response path. Determine the socket protocol and reproduce the interaction with your own minimal client. The ready-made socket reader is omitted.
+```php
+<?php
+$s = @stream_socket_client(
+    "unix:///run/flag.sock", $e, $m, 5
+);
 
-The generated filter chain was submitted to the authenticated renderer. The returned Base64 data decoded to the final value; that output is intentionally withheld.
+if (!$s) {
+    echo base64_encode("CONNECT_ERROR:$e:$m");
+} else {
+    stream_set_timeout($s, 5);
+    $d = stream_get_contents($s);
+    fclose($s);
+    echo base64_encode($d);
+}
+?>
+```
+
+The generated filter chain was submitted to the authenticated renderer. The returned Base64 data decoded to the challenge flag.
 
 ## 8. Final Result
 
 ```
-[flag withheld]
+NxCTF{REDACTED}
 ```
 
 ## 9. Exploitation Chain Summary

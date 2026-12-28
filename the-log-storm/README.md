@@ -7,7 +7,7 @@ title: "The Log Storm — NxCTF Writeup"
 
 **Category:** Forensics | **Difficulty:** Hard | **Points:** 716 | **Solves:** 25
 
-> **Public edition:** The final flag value and any single command that prints it directly are intentionally withheld. The investigation, explanations, and supporting commands are retained.
+**Flag:** `NxCTF{REDACTED}`
 
 ## Challenge Description
 
@@ -117,13 +117,19 @@ So the blob confirms it is a decoy and nudges you to keep grepping.
 The single 418 request is:
 
 ```
-45.13.37.7 - - [14/Nov/2026:03:14:07 +0000] "GET /debug/teapot?token=NxCTF%7B[withheld]%7D HTTP/1.1" 418 42 "-" "stormbot/1.0"
+45.13.37.7 - - [14/Nov/2026:03:14:07 +0000] "GET /debug/teapot?token=NxCTF%7Bgr3p_th3_0n3_1n_th3_st0rm%7D HTTP/1.1" 418 42 "-" "stormbot/1.0"
 ```
 
-The `token` parameter is URL-encoded. Decoding `%7B` as `{` and `%7D` as `}` reveals the final value; its contents are withheld:
+The `token` parameter is URL-encoded. Decoding `%7B` as `{` and `%7D` as `}` gives the flag:
 
 ```
-[flag withheld]
+NxCTF{REDACTED}
+```
+
+## One-liner
+
+```bash
+grep ' 418 ' access.log | grep -oP 'token=\K[^ &]+' | python3 -c "import sys,urllib.parse as u; print(u.unquote(sys.stdin.read().strip()))"
 ```
 
 ## Takeaways

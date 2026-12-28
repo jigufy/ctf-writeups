@@ -5,10 +5,9 @@ title: "Operation Lost Himal — Netanix CTF Writeup"
 
 # Operation Lost Himal — Netanix CTF Writeup
 
-**Category:** OSINT | **Difficulty:** Medium
-**Points:** 488
+**Category:** OSINT
 
-> **Public edition:** The final flag value and any single command that prints it directly are intentionally withheld. The investigation, explanations, and supporting commands are retained.
+**Flag:** `NxCTF{REDACTED}`
 
 ## Challenge
 
@@ -101,6 +100,12 @@ The decoder was checked against two known Plus Codes from nearby places before r
 Place 1 is the rooftop in the photo. Several Boudha restaurants have a stupa view, including Caravan Cafe & Rooftop, Caffeophilia, FiLLi Cafe and Malaya Rooftop. Based on a hint that the first place is the famous restaurant, Roadhouse Cafe, Boudha was chosen. It is the best-known cafe opposite the stupa, with about 3,850 Google reviews, and its reviews mention the stupa view.
 
 > Note: this step was resolved by the hint and by popularity, not by matching the photo's angle to the rooftop. For a fully rigorous solve, compare the photo with Roadhouse's rooftop photos on Google Maps, or run a reverse image search.
+
+## Flag
+
+```
+NxCTF{REDACTED}
+```
 
 ## Lessons Learned
 

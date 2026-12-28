@@ -7,7 +7,7 @@ title: "Echoes in the Archive — Netanix CTF Writeup"
 
 **Category:** Misc / Forensics | **Difficulty:** Medium | **Points:** 600 | **Flag format:** `NxCTF{...}`
 
-> **Public edition:** The final flag value and any single command that prints it directly are intentionally withheld. The investigation, explanations, and supporting commands are retained.
+**Flag:** `NxCTF{REDACTED}`
 
 ## Challenge
 
@@ -91,7 +91,9 @@ That gives 4 characters per transition, 44 in total:
 
 Concatenated stream:
 
-> `[reconstructed final stream withheld]`
+```
+TnhDVEZ7dGgzXzNjaDAzNV80cjNfdGgzX3MxZ240bHN9
+```
 
 The first characters decode to `NxCTF{`, which confirms the extraction is correct before decoding the rest.
 
@@ -99,19 +101,37 @@ The first characters decode to `NxCTF{`, which confirms the extraction is correc
 
 Standard base64 decoding of the stream gives the flag:
 
-> The decoded final value is intentionally withheld.
+```
+NxCTF{REDACTED}
+```
 
-## 6. Reconstructing the stream
+## 6. Solver
 
-The solution comes from comparing each consecutive snapshot rather than treating each log as an isolated file.
+```python
+import base64, difflib, glob, re
 
-1. Put the supplied `node_*.log` files in sequence order. Confirm the sequence using the embedded sequence numbers rather than relying only on filenames.
-2. Extract the `signature` and `digest` values from each snapshot.
-3. Compare each field with its value in the next snapshot. Focus on inserted, replaced, and deleted spans; unchanged text is not part of the changing stream.
-4. Record the changed characters in transition order. The two carrier fields alternate, so preserve both the file order and the field order.
-5. Decode the reconstructed stream only after checking that its length and character set are consistent with the encoding suggested by the evidence.
+files = sorted(glob.glob("node_*.log"))
+snaps = [
+    dict(re.findall(r"\[SYNC\] seq=\d+ (\w+)=(\S+)", open(f).read()))
+    for f in files
+]
 
-Useful tools include `grep` or `rg` for locating the `[SYNC]` records, a text diff tool for inspecting transitions, and a small local script of your own to compare the fields. The important part is deriving the extraction rule from the repeated pattern—not running a prewritten solver.
+def chars(a, b):
+    out = ""
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if tag in ("insert", "replace"):
+            out += b[j1:j2]
+        elif tag == "delete":
+            out += a[i1:i2]
+    return out
+
+stream = ""
+for t in range(len(snaps) - 1):
+    stream += chars(snaps[t]["signature"], snaps[t + 1]["signature"])
+    stream += chars(snaps[t]["digest"], snaps[t + 1]["digest"])
+
+print(base64.b64decode(stream + "=" * (-len(stream) % 4)).decode())
+```
 
 ## 7. Takeaways
 
@@ -122,4 +142,4 @@ Useful tools include `grep` or `rg` for locating the `[SYNC]` records, a text di
 
 ## Credits
 
-The diff-per-transition approach and the one-character-per-span rule come from a published solution by Alone on Medium. The extraction was reproduced independently against the provided logs and confirmed to yield the expected final value.
+The diff-per-transition approach and the one-character-per-span rule come from a published solution by Alone on Medium. The extraction was reproduced independently against the provided logs and confirmed to yield the flag above.

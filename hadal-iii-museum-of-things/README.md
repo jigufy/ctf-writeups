@@ -6,20 +6,19 @@ title: "Hadal III: Museum of Things — Netanix CTF Writeup"
 # Hadal III: Museum of Things — Netanix CTF Writeup
 
 **Category:** Forensics / Cryptography / Reverse Engineering | **Points:** 600 | **Flag format:** `NxCTF{...}`
-
-> **Public edition:** The final flag value and any single command that prints it directly are intentionally withheld. The investigation, explanations, and supporting commands are retained.
-
 **Files:** `hadal-iii-museum-of-things.zip`
 
 ## Summary
 
 The challenge is a chain of eight stages. A Python `urllib.parse` bug (CVE-2023-24329) decrypts a receipt cache. Receipts, a commit history and an instrument run then combine into a cabinet key. Inside the cabinet are a spool, a custom byte-machine, a fixture puzzle, a five-layer armor and a secret-shared vault. The vault holds an intermediate flag, and that flag is the last input to the key for `register.bin`, which holds the real final flag.
 
+**Final flag:** `NxCTF{REDACTED}`
+
 | Flag | Role |
 |---|---|
-| `[flag withheld]` | Legacy token from the five seals (key material only) |
-| `[flag withheld]` | Vault intermediate flag (decoy, input to the register key) |
-| `[flag withheld]` | **Final flag from `register.bin`** |
+| `NxCTF{REDACTED}` | Legacy token from the five seals (key material only) |
+| `NxCTF{REDACTED}` | Vault intermediate flag (decoy, input to the register key) |
+| `NxCTF{REDACTED}` | **Final flag from `register.bin`** |
 
 ## Provided Files
 
@@ -33,7 +32,18 @@ CVE-2023-24329: an issue in `urllib.parse` of Python before 3.11.4 allows attack
 
 Before the fix, `urlparse(" https://host/path")` does not recognise the scheme, so `.hostname` is `None`. The policy desk therefore sees no host. `urlopen` strips the leading space and fetches the real URL. The gate simulates exactly this mismatch, and the key uses the literal bytes `<none>` as the policy host field.
 
-The final stage derives an AES-GCM key from the exact URL bytes, the parser's observed host value, and the challenge's fixed description. Preserve the leading whitespace and line-ending behavior exactly: normalizing the URL changes the derived key. The locked file stores a nonce, authentication tag, and ciphertext; identify their boundaries from the challenge format and validate the authenticated decryption locally. The complete key-derivation and decryption script is intentionally omitted.
+```python
+vis = open("probe.url","rb").read()[:-1]          # strip final LF
+raw = b" " + vis                                  # leading SPACE
+desc = "An issue in the urllib.parse component of Python before 3.11.4 "\
+       "allows attackers to bypass blocklisting methods by supplying a "\
+       "URL that starts with blank characters."
+key = sha256(b"HADAL/III/CVE-2023-24329\0" + raw + b"\0" + b"<none>" +
+             b"\0" + vis + b"\0" + sha256(desc.encode()).digest()).digest()
+blob = open("receiver.dat.locked","rb").read()   # nonce12 | tag16 | ct
+receipts = json.loads(AESGCM(key).decrypt(blob[:12], blob[28:]+blob[12:28],
+                                          b"HADAL/III/RECEIPTS\0"))
+```
 
 The tag verifies and gives 48 route-to-hex receipt entries. The exact CVE description wording matters, because it feeds the key.
 
@@ -147,7 +157,7 @@ Five seals (outer to inner):
 4. **Seal II:** reverse each consecutive 7-byte strip, including the short final strip.
 5. **Seal I:** XOR with SHA-256 blocks seeded by `b"wheel/" + K`.
 
-Result (legacy accession token): `[flag withheld]`
+Result (legacy accession token): `NxCTF{REDACTED}`
 
 This is **not** the final flag. It is the HMAC and key input for the vault.
 
@@ -174,7 +184,7 @@ All `C(11,3) = 165` bad-row sets were tried. For each, interpolation was done th
 ChaCha20-Poly1305 key is `sha256(b"museum/aead/v3\0" + secret + K)` with AAD `B`. The plaintext is raw DEFLATE JSON:
 
 ```json
-{"accession":"EX-09","edition":"ABYSS","flag":"[final value withheld]","message":"The museum remembers what the public index forgot."}
+{"accession":"EX-09","edition":"ABYSS","flag":"NxCTF{REDACTED}","message":"The museum remembers what the public index forgot."}
 ```
 
 The challenge notes call this the intermediate register. Submitting this flag is the trap.
@@ -189,8 +199,14 @@ pt = AESGCM(register_key).decrypt(reg[:12], reg[28:]+reg[12:28], b"HADAL/3\0" + 
 The tag verifies and the plaintext (uncompressed JSON) is:
 
 ```json
-{"flag":"[final value withheld]","edition":"HADAL III","accession":"EX-09"}
+{"flag":"NxCTF{REDACTED}","edition":"HADAL III","accession":"EX-09"}
 ```
+
+## Final Answer
+
+**CVE:** CVE-2023-24329
+
+**Flag:** `NxCTF{REDACTED}`
 
 ## Key Takeaways
 

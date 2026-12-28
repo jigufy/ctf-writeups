@@ -7,7 +7,7 @@ title: "Rock, Paper, Printer — NxCTF Writeup"
 
 **Category:** Reverse Engineering | **Difficulty:** Medium | **Points:** 532 | **Solves:** 18
 
-> **Public edition:** The final flag value and any single command that prints it directly are intentionally withheld. The investigation, explanations, and supporting commands are retained.
+**Flag:** `NxCTF{REDACTED}`
 
 ## Challenge Description
 
@@ -124,7 +124,9 @@ main.decode:
 
 `flag_bytes` (44 bytes at `0x2025d5`) is the flag XORed with `0x23`, decoded and printed only when you claim. It can also be recovered statically:
 
-> The static one-line decoder is omitted because it prints the complete flag directly.
+```bash
+python3 -c "d=open('printer-rps','rb').read()[0x5d5:0x5d5+0x2c]; print(bytes(b^0x23 for b in d))"
+```
 
 ## Step 7: Patch and Play
 
@@ -137,7 +139,7 @@ chmod +x patched
 ./patched
 ```
 
-Then play with `2` every round. Every third round is a win and every win now pays 100 points. After enough wins to pass 500 points, the claim action prints the decoded flag; that direct output is intentionally omitted.
+Then play with `2` every round. Every third round is a win and every win now pays 100 points. After enough wins to pass 500 points, choose `4` to claim, and the program prints the decoded flag.
 
 An equivalent route in gdb is to break on `award_bonus_points`, set the byte at `0x2025d4` to 1, and continue.
 
@@ -145,5 +147,5 @@ An equivalent route in gdb is to break on `award_bonus_points`, set the byte at 
 
 - A flag that is only read and never written is a switch someone forgot to flip. Looking for who writes a variable (and finding nobody) is a fast way to understand "fair play" challenges.
 - Non-random games are patchable by pattern. The printer's moves cycle, so no luck is involved.
-- Static and dynamic routes should agree. The static and dynamic approaches should agree on the same decoded value.
+- Static and dynamic routes should agree. Decoding `flag_bytes` with Python and getting the flag by patching and playing both land on the same string.
 - Check which shell you're typing into. Pasting `(gdb)` lines into fish fails, so start gdb first.

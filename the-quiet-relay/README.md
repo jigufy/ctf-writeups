@@ -5,11 +5,10 @@ title: "The Quiet Relay — CTF Writeup"
 
 # The Quiet Relay — CTF Writeup
 
-**Category:** Forensics | **Difficulty:** Medium
-**Points:** 501
+**Category:** Digital Forensics / Network Forensics | **Environment:** Garuda Linux
 **Tools:** Sleuth Kit, TShark, SQLite3, Python, cryptography
 
-> **Public edition:** The final flag value and any single command that prints it directly are intentionally withheld. The investigation, explanations, and supporting commands are retained.
+**Flag:** `NxCTF{REDACTED}`
 
 A forensic investigation tracing a suspicious export session across a workstation image, a recovered SQLite record, and DNS traffic.
 
@@ -168,9 +167,32 @@ The recovered database record supplied the missing encryption key, giving the ne
 
 Python and the `cryptography` library were used to decrypt the reconstructed payload using AES-256-GCM:
 
-The reconstructed payload uses AES-256-GCM. Separate the 12-byte nonce from the ciphertext and authentication tag, then use an authenticated-decryption implementation with the recovered key. A successful authentication check is essential; do not treat arbitrary decoded bytes as valid plaintext. The turnkey decryptor is omitted.
+```python
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-The decryption succeeded, including AES-GCM authentication. This confirms the reconstructed payload and recovered key are consistent; the final plaintext is withheld.
+key = bytes.fromhex(
+    "d7c1549f36a8210be6f2d8934a7c1059b3e8c6415d09fa72c4e30b8617d52af9"
+)
+
+nonce = data[:12]
+ciphertext_and_tag = data[12:]
+
+plaintext = AESGCM(key).decrypt(
+    nonce,
+    ciphertext_and_tag,
+    None
+)
+
+print(plaintext.decode())
+```
+
+The decryption succeeded, including AES-GCM authentication. The plaintext revealed the challenge flag.
+
+## 8. Final Flag
+
+```
+NxCTF{REDACTED}
+```
 
 ## 9. Conclusion
 
@@ -178,7 +200,7 @@ The investigation connected three important pieces of evidence:
 
 - **Filesystem evidence:** The relay log recorded an export worker acquiring the ephemeral key slot `ks-19b0` and initiating session `tx-7c91e2a4`.
 - **Database evidence:** The transfer record showed an acknowledgement timeout. SQLite recovery exposed the missing key associated with the suspicious session.
-- **Network evidence:** The PCAP contained four Base32-encoded DNS fragments belonging to the same session. Reconstructing and decrypting the payload using the recovered AES-256-GCM key confirmed the final payload.
+- **Network evidence:** The PCAP contained four Base32-encoded DNS fragments belonging to the same session. Reconstructing and decrypting the payload using the recovered AES-256-GCM key revealed the flag.
 
 Successful AES-GCM authentication confirmed that the reconstructed payload and recovered key were correct.
 

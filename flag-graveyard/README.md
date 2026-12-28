@@ -7,7 +7,7 @@ title: "Flag Graveyard — NxCTF Writeup"
 
 **Category:** Reverse Engineering | **Difficulty:** Medium | **Points:** 527 | **Solves:** 20
 
-> **Public edition:** The final flag value and any single command that prints it directly are intentionally withheld. The investigation, explanations, and supporting commands are retained.
+**Flag:** `NxCTF{REDACTED}`
 
 ## Challenge Description
 
@@ -102,7 +102,21 @@ x86 is little-endian, so each `movabs` constant is stored with its bytes reverse
 
 ## Step 5: Decode Statically
 
-The constants are stored as 64-bit words, so account for little-endian byte order when reconstructing the buffer. The loop applies a single-byte XOR key to each byte. Rebuild the byte sequence from the disassembly, apply the operation independently, and check that the resulting length matches the loop bound.
+```python
+python3 -c "
+qwords = [
+    0x5f704c7163744f79, # [rbp-0x30]
+    0x045f636803455306, # [rbp-0x28]
+    0x766844045c037168, # [rbp-0x20]
+    0x6853590671685359, # [rbp-0x18]
+    0x4a04590768045f63, # [rbp-0x10]
+]
+key = 0x37
+data = b''.join(q.to_bytes(8, 'little') for q in qwords)
+print(len(data))
+print(bytes(b ^ key for b in data).decode())
+"
+```
 
 The first line prints `40`, and the second line is the real flag.
 

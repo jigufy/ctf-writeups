@@ -6,9 +6,8 @@ title: "Monday Mood — CTF Writeup"
 # Monday Mood — CTF Writeup
 
 **Category:** Miscellaneous / Steganography | **Difficulty:** Easy
-**Points:** 187
 
-> **Public edition:** The final flag value and any single command that prints it directly are intentionally withheld. The investigation, explanations, and supporting commands are retained.
+**Flag:** `NxCTF{REDACTED}`
 
 Part of a two-challenge set (Monday Mood / Monday Mood V2) — see [monday-mood-v2](../monday-mood-v2/README.md) for the sequel.
 
@@ -39,18 +38,24 @@ The output began with the custom signature `NXLSB1`, followed by a four-byte big
 | Signature | `NXLSB1` |
 | Length bytes | `00 00 00 22` |
 | Payload length | 34 bytes |
-| Payload | `[flag withheld]` |
+| Payload | `NxCTF{REDACTED}` |
 
 ## Parsing the Payload
 
-The four bytes after the six-byte signature represent an unsigned big-endian integer. The value `0x22` is 34 in decimal. Reading the next 34 bytes returns the final payload.
+The four bytes after the six-byte signature represent an unsigned big-endian integer. The value `0x22` is 34 in decimal. Reading the next 34 bytes returns the complete flag.
 
 ```python
 import struct
 
 length = struct.unpack(">I", data[6:10])[0]
 payload = data[10:10 + length]
-# The final payload display is intentionally omitted.
+print(payload.decode())
+```
+
+## Recovered Flag
+
+```
+NxCTF{REDACTED}
 ```
 
 ## Key Takeaways

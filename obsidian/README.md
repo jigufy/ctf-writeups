@@ -5,10 +5,9 @@ title: "Obsidian — Reverse Engineering Writeup"
 
 # Obsidian — Reverse Engineering Writeup
 
-**Category:** Reverse Engineering | **Difficulty:** Hard
-**Points:** 1000
+**Platform:** NetanixCTF | **Difficulty:** Hard / Reverse Engineering | **Points:** 1000
 
-> **Public edition:** The final flag value and any single command that prints it directly are intentionally withheld. The investigation, explanations, and supporting commands are retained.
+**Flag:** `NxCTF{REDACTED}`
 
 ## Challenge
 
@@ -67,7 +66,41 @@ This is fully reversible and deterministic (as long as the process isn't traced,
 
 ## Recovering the Key
 
-The key recovery is a reverse-round operation. Start from the 32-byte target and invert each transformation in the opposite order: undo the rotation, reverse the prefix-XOR cascade, subtract the round-dependent value modulo 256, and apply the inverse substitution table. The round keys and S-box are stored in the binary at the offsets identified above. Implement each inverse step independently and verify it against intermediate states; the complete recovery program is intentionally omitted.
+```python
+data = open('obsidian', 'rb').read()
+
+target32 = data[0x2160:0x2180]           # final-state target (32 bytes)
+roundkeys = data[0x2180:0x218c]          # 12 round-key bytes
+sbox      = data[0x21a0:0x22a0]          # 256-byte substitution table
+
+inv_sbox = [0]*256
+for i, v in enumerate(sbox):
+    inv_sbox[v] = i
+
+debug_flag = 0     # assume untraced execution
+
+F = [(b ^ 0x4D) & 0xFF for b in target32]
+
+for j in reversed(range(12)):
+    base_j = (roundkeys[j] ^ debug_flag) ^ 0xB3
+
+    # undo rotate-left-by-1
+    F = [F[-1]] + F[:-1]
+
+    # undo prefix-xor cascade
+    orig = [F[0]] + [0]*31
+    for i in range(1, 32):
+        orig[i] = F[i] ^ F[i-1]
+    F = orig
+
+    # undo keyed add
+    F = [(F[i] - ((base_j + i) & 0xFF)) & 0xFF for i in range(32)]
+
+    # undo substitution
+    F = [inv_sbox[F[i] ^ 0x6e] for i in range(32)]
+
+print(bytes(F))
+```
 
 Running this against the extracted tables produces a clean, printable 32-byte ASCII string:
 
@@ -90,16 +123,16 @@ NETANIX_FLAG is not set
 
 (`NETANIX_FLAG` is unset locally, confirming the real flag is only materialized server-side on the live instance — consistent with the static analysis.)
 
-## Verifying the Recovered Key
+## Getting the Flag
 
-Connecting to the live service (plain `nc`, no tracer attached, to avoid tripping the anti-debug check) and submitting the recovered key confirmed the real code path. The final response is withheld:
+Connecting to the live service (plain `nc`, no tracer attached, to avoid tripping the anti-debug check) and submitting the recovered key returned the real flag:
 
 ```bash
 $ nc chall.netanixctf.xyz 20207
 ...
 key: 0bs1d14n#K3rn3l-X7q9Zm42Lp8Tv6Nw
 key accepted
-[flag output withheld]
+NxCTF{REDACTED}
 ```
 
 ## Summary
@@ -110,3 +143,5 @@ key accepted
 | `OBS-MASTER-OVERRIDE-7731` | 24 | Accepted — decoy flag #2 |
 | `OBS-OEM-4D91-7C3E-BB52` | 22 | Accepted — decoy flag #3 |
 | `0bs1d14n#K3rn3l-X7q9Zm42Lp8Tv6Nw` | 32 | Accepted — real flag, read from `NETANIX_FLAG` on the server |
+
+**Flag:** `NxCTF{REDACTED}`
