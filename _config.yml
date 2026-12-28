@@ -1,5 +1,5 @@
-title: Jigufy — CTF Writeups
-description: Writeups from Netanix CTF and other benches.
+title: JIGUFY — CTF Portfolio
+description: A personal cybersecurity portfolio featuring CTF investigations, technical writeups, and hands-on problem solving from Netanix CTF.
 baseurl: "/ctf-writeups"
 markdown: kramdown
 highlighter: rouge
