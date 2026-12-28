@@ -5,30 +5,89 @@ title: "Cookie Jar — Netanix CTF Writeup"
 
 # Cookie Jar — Netanix CTF Writeup
 
-**Category:** Web Exploitation | **Target:** `https://i79bad96ddc11.chall.netanixctf.xyz`  
-**Difficulty:** Easy  
-**Points:** 300  
-**Flag format:** `NxCTF{...}`
+**Category:** Web | **Difficulty:** Easy
+**Points:** 300
+**Environment:** Garuda Linux · Fish Shell · Python 3 · cURL
 
-## Challenge overview
+> **Public edition:** The final flag value and any single command that prints it directly are intentionally withheld. The investigation, explanations, and supporting commands are retained.
 
-A web application uses a client-side cookie to represent session information. The challenge tests whether the server can trust that information without independently protecting its integrity.
+## 1. Challenge Overview
 
-## Your investigation
+The challenge presented a fictional cookie-ordering website called Himal Cookie Jar. The application tracked customer orders and contained a secret recipe accessible only to staff members. The objective was to investigate the authentication mechanism, identify the access-control weakness, and retrieve the protected information.
 
-Examine the session cookie's structure and the server's authorization decisions. Distinguish encoding from integrity protection, and test assumptions about client-controlled identity data.
+## 2. Initial Reconnaissance
 
-## Suggested areas to explore
+The website was accessed with cURL, and its cookies were saved for inspection:
 
-- Inspect the supplied artifacts before making assumptions.
-- Record observations and preserve the original evidence.
-- Follow relationships between artifacts instead of treating each file or event in isolation.
-- Verify conclusions using more than one independent clue.
+```fish
+set TARGET "https://i79bad96ddc11.chall.netanixctf.xyz"
+curl -isk -c cookies.txt "$TARGET/" -o response.html
+```
 
-## Submission
+The application used a cookie named `jar`. After decoding its Base64 value, the cookie contained:
 
-Submit the flag in the required `NxCTF{...}` format.
+```json
+{
+  "uid": 1001,
+  "name": "guest",
+  "role": "customer"
+}
+```
 
----
+This suggested that identity and authorization information were stored in a client-controlled cookie.
 
-*This page intentionally does not contain a solution, flag, extraction script, answer-bearing command sequence, or intermediate flag. The challenge is yours to investigate.*
+## 3. Identifying the Vulnerability
+
+A request to the administrative endpoint using the original cookie returned HTTP 403. The application appeared to make its authorization decision using the `role` contained in the cookie.
+
+```fish
+curl -isk "$TARGET/admin" \
+  -H "Cookie: jar=<original_cookie>"
+```
+
+**Finding:** The application trusted client-controlled authorization data. If the cookie was not integrity-protected, changing its role could allow privilege escalation.
+
+## 4. Forging the Administrative Cookie
+
+The cookie value was Base64-encoded JSON. A replacement cookie was constructed with an administrative role:
+
+The cookie is Base64-encoded JSON. Decode the existing value, inspect the fields that control identity and authorization, and determine whether the application verifies the cookie's integrity. Then construct a test value with a changed role and observe whether the server trusts the client-supplied data. The exact forged-cookie generator is left as an exercise.
+
+The forged cookie represented:
+
+```json
+{
+  "uid": 1,
+  "name": "Bishal",
+  "role": "admin"
+}
+```
+
+The forged cookie was supplied to the administrative endpoint:
+
+```fish
+curl -isk "$TARGET/admin" \
+  -H "Cookie: jar=$COOKIE"
+```
+
+The server returned HTTP 200, indicating that administrative access had been obtained.
+
+## 5. Retrieving the Protected Recipe
+
+The protected order endpoint was accessed using the forged cookie. The final request and response are omitted here because that response contains the flag directly. The important observation is that the server returned the protected Order #1337 — SECRET RECIPE after accepting the modified cookie.
+
+**Cookie Jar — Final Flag**
+
+```
+[flag withheld]
+```
+
+## 6. Security Analysis
+
+The application relied on a client-controlled cookie to determine user identity and authorization privileges. Because the cookie could be modified without a server-verifiable integrity check, an attacker could change the role and impersonate an administrator.
+
+- Store authorization information on the server whenever possible.
+- Use securely signed session cookies and validate their integrity.
+- Validate user privileges on every protected endpoint.
+- Never trust a role supplied directly by the client.
+- Use appropriate session expiration and rotation mechanisms.
