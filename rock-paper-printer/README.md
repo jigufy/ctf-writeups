@@ -1,5 +1,6 @@
 ---
 layout: default
+title: "Rock, Paper, Printer — NxCTF Writeup"
 ---
 
 # Rock, Paper, Printer — NxCTF Writeup

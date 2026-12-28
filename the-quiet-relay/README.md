@@ -1,5 +1,6 @@
 ---
 layout: default
+title: "The Quiet Relay — CTF Writeup"
 ---
 
 # The Quiet Relay — CTF Writeup

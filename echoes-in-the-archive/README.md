@@ -1,5 +1,6 @@
 ---
 layout: default
+title: "Echoes in the Archive — Netanix CTF Writeup"
 ---
 
 # Echoes in the Archive — Netanix CTF Writeup

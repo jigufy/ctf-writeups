@@ -1,5 +1,6 @@
 ---
 layout: default
+title: "Monday Mood V2 — CTF Writeup"
 ---
 
 # Monday Mood V2 — CTF Writeup

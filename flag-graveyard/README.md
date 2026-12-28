@@ -1,5 +1,6 @@
 ---
 layout: default
+title: "Flag Graveyard — NxCTF Writeup"
 ---
 
 # Flag Graveyard — NxCTF Writeup

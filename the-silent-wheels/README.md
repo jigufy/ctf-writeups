@@ -1,5 +1,6 @@
 ---
 layout: default
+title: "The Silent Wheels — NxCTF Writeup"
 ---
 
 # The Silent Wheels — NxCTF Writeup

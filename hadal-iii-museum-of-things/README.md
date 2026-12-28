@@ -1,5 +1,6 @@
 ---
 layout: default
+title: "Hadal III: Museum of Things — Netanix CTF Writeup"
 ---
 
 # Hadal III: Museum of Things — Netanix CTF Writeup

@@ -1,5 +1,6 @@
 ---
 layout: default
+title: "The Clockwork Exfiltration — NxCTF Writeup"
 ---
 
 # The Clockwork Exfiltration — NxCTF Writeup

@@ -1,5 +1,6 @@
 ---
 layout: default
+title: "Cookie Jar — Netanix CTF Writeup"
 ---
 
 # Cookie Jar — Netanix CTF Writeup

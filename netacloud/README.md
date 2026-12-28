@@ -1,5 +1,6 @@
 ---
 layout: default
+title: "NetaCloud — CTF Technical Writeup"
 ---
 
 # NetaCloud — CTF Technical Writeup

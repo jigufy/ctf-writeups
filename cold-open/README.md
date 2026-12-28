@@ -1,5 +1,6 @@
 ---
 layout: default
+title: "COLD OPEN — Netanix CTF Writeup"
 ---
 
 # COLD OPEN — Netanix CTF Writeup

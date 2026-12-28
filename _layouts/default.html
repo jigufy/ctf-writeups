@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | default: site.title }}</title>
+<meta name="description" content="{{ page.description | default: site.description }}">
+<link rel="icon" href="{{ '/assets/img/favicon-32.png' | relative_url }}">
+<link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <img class="brand-mark" src="{{ '/assets/img/mark.png' | relative_url }}" alt="Jigufy">
+      <span class="brand-word">Jigufy</span>
+    </a>
+    <nav class="site-nav">
+      <a href="{{ '/' | relative_url }}">Writeups</a>
+      <a href="https://github.com/jigufy/ctf-writeups" target="_blank" rel="noopener">GitHub&nbsp;&#8599;</a>
+    </nav>
+  </div>
+</header>
+
+<main class="site-main">
+  {% unless page.url == "/" or page.url == "/index.html" %}
+  <a class="back-link" href="{{ '/' | relative_url }}">&larr; All writeups</a>
+  {% endunless %}
+  <article class="content">
+    {{ content }}
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <img class="footer-mark" src="{{ '/assets/img/mark.png' | relative_url }}" alt="">
+    <p>
+      &copy; {{ site.time | date: '%Y' }} Jigufy &mdash; writeups from authorized lab environments and CTF platforms only.<br>
+      <a href="https://github.com/jigufy" target="_blank" rel="noopener">github.com/jigufy</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>

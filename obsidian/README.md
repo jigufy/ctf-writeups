@@ -1,5 +1,6 @@
 ---
 layout: default
+title: "Obsidian — Reverse Engineering Writeup"
 ---
 
 # Obsidian — Reverse Engineering Writeup

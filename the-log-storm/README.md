@@ -1,5 +1,6 @@
 ---
 layout: default
+title: "The Log Storm — NxCTF Writeup"
 ---
 
 # The Log Storm — NxCTF Writeup

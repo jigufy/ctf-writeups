@@ -1,5 +1,6 @@
 ---
 layout: default
+title: "Operation Lost Himal — Netanix CTF Writeup"
 ---
 
 # Operation Lost Himal — Netanix CTF Writeup
