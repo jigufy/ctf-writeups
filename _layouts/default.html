@@ -17,7 +17,8 @@
 <header class="site-header">
   <div class="site-header-inner">
     <a class="brand" href="{{ '/' | relative_url }}">
-      <img class="brand-logo" src="{{ '/assets/img/logo.png' | relative_url }}" alt="Jigufy logo">
+      <img class="brand-mark" src="{{ '/assets/img/mark.png' | relative_url }}" alt="Jigufy">
+      <span class="brand-word">Jigufy</span>
     </a>
     <nav class="site-nav">
       <a href="{{ '/' | relative_url }}">Writeups</a>
@@ -37,7 +38,6 @@
 
 <footer class="site-footer">
   <div class="site-footer-inner">
-    <img class="footer-mark" src="{{ '/assets/img/mark.png' | relative_url }}" alt="">
     <p>
       &copy; {{ site.time | date: '%Y' }} Jigufy &mdash; writeups from authorized lab environments and CTF platforms only.<br>
       <a href="https://github.com/jigufy" target="_blank" rel="noopener">github.com/jigufy</a>

@@ -5,7 +5,7 @@ title: Jigufy — CTF Writeups
 
 <section class="hero">
   <h1>Notes from the wire.</h1>
-  <p class="hero-sub">CTF investigations, technical notes, and the reasoning behind each solve. Follow the evidence, understand the tools, and reproduce the result yourself.</p>
+  <p class="hero-sub">Writeups from Netanix CTF and other benches, kept close to how they were actually solved &mdash; the commands, the dead ends, and the parts that worked.</p>
   <p class="hero-stat">15 writeups across 6 disciplines</p>
 </section>
 
