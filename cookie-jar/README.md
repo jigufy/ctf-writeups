@@ -50,20 +50,7 @@ curl -isk "$TARGET/admin" \
 
 The cookie value was Base64-encoded JSON. A replacement cookie was constructed with an administrative role:
 
-```fish
-set COOKIE (python3 -c '
-import base64
-import json
-
-data = {
-    "uid": 1,
-    "name": "Bishal",
-    "role": "admin"
-}
-
-print(base64.b64encode(json.dumps(data).encode()).decode())
-')
-```
+The cookie is Base64-encoded JSON. Decode the existing value, inspect the fields that control identity and authorization, and determine whether the application verifies the cookie's integrity. Then construct a test value with a changed role and observe whether the server trusts the client-supplied data. The exact forged-cookie generator is left as an exercise.
 
 The forged cookie represented:
 

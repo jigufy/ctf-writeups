@@ -146,20 +146,17 @@ openssl enc -d -aes-256-ctr -K $KEY -iv $IV -in cipher.bin
 
 This prints the flag.
 
-## Full Solve Script
+## Reconstructing the traffic
 
-```bash
-tshark -r capture.pcap -Y 'dns.flags.response==1 && dns.qry.name contains "cw-7f91"' \
-  -T fields -e dns.qry.name -e dns.txt | sort | cut -f2 | tr -d '\n' | base64 -d > key.bin
+Work through the capture in separate stages instead of using a single command that extracts and decrypts everything.
 
-tshark -r capture.pcap -Y "tcp.port==4444 && tcp.len>0" -T fields -e tcp.payload \
-  | tr -d '\n:' | xxd -r -p > cipher.bin
+1. **Correlate the handshake.** Find the HTTP handshake request and note the session identifier and IV header.
+2. **Find the matching DNS records.** Filter DNS responses for the same trace identifier. Separate the relevant fragments from unrelated lookalike records, then inspect their ordering and encoding.
+3. **Identify the data stream.** Follow the TCP conversation associated with the challenge's transfer port. Reassemble the payload from packet data and verify that the byte count is plausible.
+4. **Establish the cipher parameters.** Use the evidence from the handshake and DNS exchange to determine the key material, IV, and mode. Do not assume that a plausible-looking key automatically proves the mode.
+5. **Validate the result.** Decrypt locally with a tool such as `openssl`, then check the output against the capture context. Treat any plaintext flag-like strings found elsewhere in the packet capture as untrusted until independently corroborated.
 
-IV=$(tshark -r capture.pcap -Y 'http.request.uri contains "handshake"' \
-  -T fields -e http.request.line | tr ',' '\n' | grep -i 'X-Session-IV' | awk '{print $2}' | tr -d '\r')
-
-openssl enc -d -aes-256-ctr -K $(xxd -p -c 256 key.bin) -iv $IV -in cipher.bin
-```
+Useful tools: Wireshark or `tshark` for protocol filtering and stream inspection, `xxd` for examining byte sequences, and `openssl` for testing a justified decryption hypothesis. Build the extraction steps yourself from the evidence; this writeup intentionally does not include a turnkey extraction-and-decryption script.
 
 ## Takeaways
 

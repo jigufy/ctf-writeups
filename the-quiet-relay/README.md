@@ -167,24 +167,7 @@ The recovered database record supplied the missing encryption key, giving the ne
 
 Python and the `cryptography` library were used to decrypt the reconstructed payload using AES-256-GCM:
 
-```python
-from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-
-key = bytes.fromhex(
-    "d7c1549f36a8210be6f2d8934a7c1059b3e8c6415d09fa72c4e30b8617d52af9"
-)
-
-nonce = data[:12]
-ciphertext_and_tag = data[12:]
-
-plaintext = AESGCM(key).decrypt(
-    nonce,
-    ciphertext_and_tag,
-    None
-)
-
-print(plaintext.decode())
-```
+The reconstructed payload uses AES-256-GCM. Separate the 12-byte nonce from the ciphertext and authentication tag, then use an authenticated-decryption implementation with the recovered key. A successful authentication check is essential; do not treat arbitrary decoded bytes as valid plaintext. The turnkey decryptor is omitted.
 
 The decryption succeeded, including AES-GCM authentication. The plaintext revealed the challenge flag.
 

@@ -105,33 +105,17 @@ Standard base64 decoding of the stream gives the flag:
 NxCTF{REDACTED}
 ```
 
-## 6. Solver
+## 6. Reconstructing the stream
 
-```python
-import base64, difflib, glob, re
+The solution comes from comparing each consecutive snapshot rather than treating each log as an isolated file.
 
-files = sorted(glob.glob("node_*.log"))
-snaps = [
-    dict(re.findall(r"\[SYNC\] seq=\d+ (\w+)=(\S+)", open(f).read()))
-    for f in files
-]
+1. Put the supplied `node_*.log` files in sequence order. Confirm the sequence using the embedded sequence numbers rather than relying only on filenames.
+2. Extract the `signature` and `digest` values from each snapshot.
+3. Compare each field with its value in the next snapshot. Focus on inserted, replaced, and deleted spans; unchanged text is not part of the changing stream.
+4. Record the changed characters in transition order. The two carrier fields alternate, so preserve both the file order and the field order.
+5. Decode the reconstructed stream only after checking that its length and character set are consistent with the encoding suggested by the evidence.
 
-def chars(a, b):
-    out = ""
-    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
-        if tag in ("insert", "replace"):
-            out += b[j1:j2]
-        elif tag == "delete":
-            out += a[i1:i2]
-    return out
-
-stream = ""
-for t in range(len(snaps) - 1):
-    stream += chars(snaps[t]["signature"], snaps[t + 1]["signature"])
-    stream += chars(snaps[t]["digest"], snaps[t + 1]["digest"])
-
-print(base64.b64decode(stream + "=" * (-len(stream) % 4)).decode())
-```
+Useful tools include `grep` or `rg` for locating the `[SYNC]` records, a text diff tool for inspecting transitions, and a small local script of your own to compare the fields. The important part is deriving the extraction rule from the repeated pattern—not running a prewritten solver.
 
 ## 7. Takeaways
 

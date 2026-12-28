@@ -94,23 +94,14 @@ button:focus-visible {
 }
 .brand:hover { text-decoration: none; }
 
-.brand-mark {
-  width: 32px;
-  height: 32px;
-  border-radius: 7px;
+.brand-logo {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
   display: block;
 }
 
-.brand-word {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.15rem;
-  letter-spacing: 0.04em;
-  background: linear-gradient(100deg, var(--red), var(--violet) 55%, var(--blue));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
+.brand-word { display: none; }
 
 .site-nav {
   display: flex;
@@ -452,7 +443,8 @@ button:focus-visible {
 /* ---------------------------------------------------------------------- */
 
 @media (max-width: 640px) {
-  .site-header-inner { padding: 12px 18px; }
+  .site-header-inner { padding: 8px 18px; }
+  .brand-logo { width: 64px; height: 64px; }
   .site-main { padding: 0 18px 60px; }
   .hero { padding: 48px 0 28px; }
   .writeup-list a { flex-direction: column; align-items: flex-start; gap: 4px; }

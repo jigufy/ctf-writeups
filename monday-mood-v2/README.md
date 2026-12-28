@@ -49,23 +49,7 @@ The appended data was 233 bytes long and began with the signature `50 4B 03 04`,
 
 ## Layer 3 · Carve the Appended ZIP
 
-```python
-import struct
-
-raw = open("final_final_v3.png", "rb").read()
-offset = 8
-
-while offset < len(raw):
-    size = struct.unpack(">I", raw[offset:offset+4])[0]
-    chunk = raw[offset+4:offset+8]
-    offset += 12 + size
-    if chunk == b"IEND":
-        break
-
-zip_data = raw[offset:]
-open("hidden.zip", "wb").write(zip_data)
-print("Extracted ZIP size:", len(zip_data))
-```
+PNG files are chunk-based. Walk the chunk structure from the PNG signature, accounting for each length field, type, data, and CRC. The appended data begins immediately after the PNG's `IEND` chunk; carve that trailing region and identify its file format before proceeding. Reconstruct the parser yourself rather than relying on a supplied extraction script.
 
 The bytes after `IEND` were written to `hidden.zip`. The archive contained `payload.txt` and was password-protected.
 

@@ -4,6 +4,8 @@ A collection of writeups from boxes and challenges I've solved, mostly on [Netan
 
 > Flags are redacted throughout (`NxCTF{REDACTED}`) so these are safe to keep public — the methodology is the point, not the answer.
 
+> These are investigation notes, not turnkey solvers. They explain the evidence, reasoning, and tools, while leaving the reader to reproduce the extraction and solve the challenge.
+
 ## Index
 
 | Challenge | Category | Difficulty / Points |

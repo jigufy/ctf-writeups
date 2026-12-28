@@ -32,18 +32,7 @@ CVE-2023-24329: an issue in `urllib.parse` of Python before 3.11.4 allows attack
 
 Before the fix, `urlparse(" https://host/path")` does not recognise the scheme, so `.hostname` is `None`. The policy desk therefore sees no host. `urlopen` strips the leading space and fetches the real URL. The gate simulates exactly this mismatch, and the key uses the literal bytes `<none>` as the policy host field.
 
-```python
-vis = open("probe.url","rb").read()[:-1]          # strip final LF
-raw = b" " + vis                                  # leading SPACE
-desc = "An issue in the urllib.parse component of Python before 3.11.4 "\
-       "allows attackers to bypass blocklisting methods by supplying a "\
-       "URL that starts with blank characters."
-key = sha256(b"HADAL/III/CVE-2023-24329\0" + raw + b"\0" + b"<none>" +
-             b"\0" + vis + b"\0" + sha256(desc.encode()).digest()).digest()
-blob = open("receiver.dat.locked","rb").read()   # nonce12 | tag16 | ct
-receipts = json.loads(AESGCM(key).decrypt(blob[:12], blob[28:]+blob[12:28],
-                                          b"HADAL/III/RECEIPTS\0"))
-```
+The final stage derives an AES-GCM key from the exact URL bytes, the parser's observed host value, and the challenge's fixed description. Preserve the leading whitespace and line-ending behavior exactly: normalizing the URL changes the derived key. The locked file stores a nonce, authentication tag, and ciphertext; identify their boundaries from the challenge format and validate the authenticated decryption locally. The complete key-derivation and decryption script is intentionally omitted.
 
 The tag verifies and gives 48 route-to-hex receipt entries. The exact CVE description wording matters, because it feeds the key.
 
