@@ -5,59 +5,30 @@ title: "Monday Mood — CTF Writeup"
 
 # Monday Mood — CTF Writeup
 
-**Category:** Miscellaneous / Steganography | **Difficulty:** Easy
+**Category:** Miscellaneous / Steganography | **Difficulty:** Easy  
+**Difficulty:** Easy  
+**Points:** 187  
+**Flag format:** `NxCTF{...}`
 
-**Flag:** `NxCTF{REDACTED}`
+## Challenge overview
 
-Part of a two-challenge set (Monday Mood / Monday Mood V2) — see [monday-mood-v2](../monday-mood-v2/README.md) for the sequel.
+A steganography challenge in which the visible image is only the starting point. The relevant information is carried in image data rather than plainly exposed by its appearance.
 
-## Challenge Overview
+## Your investigation
 
-The challenge supplied a PNG image (`monday_mood.png`) that appeared ordinary. The goal was to inspect the image and recover information concealed in its pixel data.
+Inspect file properties first, then consider how pixel-level information may encode a hidden payload. Verify the extraction method against the image dimensions and expected data structure.
 
-## Initial Inspection
+## Suggested areas to explore
 
-ExifTool identified a 1280 × 914, 8-bit RGB PNG. Metadata did not expose the flag, so the investigation moved to the image's pixel values.
+- Inspect the supplied artifacts before making assumptions.
+- Record observations and preserve the original evidence.
+- Follow relationships between artifacts instead of treating each file or event in isolation.
+- Verify conclusions using more than one independent clue.
 
-```bash
-exiftool monday_mood.png
-```
+## Submission
 
-## LSB Extraction
+Submit the flag in the required `NxCTF{...}` format.
 
-The least significant bit (LSB) of each RGB channel was extracted and packed into bytes. This is a common steganographic technique because changing a channel's lowest bit generally has little visible effect on the image.
+---
 
-```bash
-python -c 'from PIL import Image; import numpy as np; a=np.array(Image.open("monday_mood.png")); b=np.packbits(a.reshape(-1)&1, bitorder="big").tobytes(); print(repr(b[:100]))'
-```
-
-The output began with the custom signature `NXLSB1`, followed by a four-byte big-endian payload length and the message.
-
-| Field | Recovered value |
-|---|---|
-| Signature | `NXLSB1` |
-| Length bytes | `00 00 00 22` |
-| Payload length | 34 bytes |
-| Payload | `NxCTF{REDACTED}` |
-
-## Parsing the Payload
-
-The four bytes after the six-byte signature represent an unsigned big-endian integer. The value `0x22` is 34 in decimal. Reading the next 34 bytes returns the complete flag.
-
-```python
-import struct
-
-length = struct.unpack(">I", data[6:10])[0]
-payload = data[10:10 + length]
-print(payload.decode())
-```
-
-## Recovered Flag
-
-```
-NxCTF{REDACTED}
-```
-
-## Key Takeaways
-
-The challenge demonstrates RGB LSB steganography, byte packing, recognition of a custom data signature, and parsing a length-prefixed payload.
+*This page intentionally does not contain a solution, flag, extraction script, answer-bearing command sequence, or intermediate flag. The challenge is yours to investigate.*
