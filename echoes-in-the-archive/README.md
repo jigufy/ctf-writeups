@@ -105,35 +105,7 @@ Standard base64 decoding of the stream gives the flag:
 NxCTF{REDACTED}
 ```
 
-## 6. Solver
-
-```python
-import base64, difflib, glob, re
-
-files = sorted(glob.glob("node_*.log"))
-snaps = [
-    dict(re.findall(r"\[SYNC\] seq=\d+ (\w+)=(\S+)", open(f).read()))
-    for f in files
-]
-
-def chars(a, b):
-    out = ""
-    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
-        if tag in ("insert", "replace"):
-            out += b[j1:j2]
-        elif tag == "delete":
-            out += a[i1:i2]
-    return out
-
-stream = ""
-for t in range(len(snaps) - 1):
-    stream += chars(snaps[t]["signature"], snaps[t + 1]["signature"])
-    stream += chars(snaps[t]["digest"], snaps[t + 1]["digest"])
-
-print(base64.b64decode(stream + "=" * (-len(stream) % 4)).decode())
-```
-
-## 7. Takeaways
+## 6. Takeaways
 
 - When every file looks healthy but the set is flagged anomalous, look at what changes between files, not inside them.
 - A field that changes by exactly the same number of spans every time is likely a deliberate carrier; fields with irregular change counts are likely noise.
