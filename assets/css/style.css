@@ -22,3 +22,13 @@
 .results article{border-top:2px solid var(--red);padding-top:8px}.bars{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 40px}
 .bars li{display:grid;grid-template-columns:1fr 100px 45px;align-items:center;gap:10px}.bars meter{width:100%}
 details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:700}.certs figure{margin:0}.certs img{width:100%;height:auto;display:block}
+
+/* redesign */
+[hidden]{display:none!important}.top{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding:64px 0}
+.top h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.05;margin:0}.prompt,.block h2 em{color:var(--red);font-style:normal;font-family:"DM Mono",monospace}
+.term{font-family:"DM Mono",monospace;background:#0b0b0d;color:#eee;border:1px solid var(--red);border-radius:12px;padding:24px;box-shadow:0 0 50px rgba(255,50,70,.15);overflow-x:auto}
+.scroll{overflow-x:auto}.log{width:100%;border-collapse:collapse}.log th,.log td{text-align:left;padding:14px 8px;border-bottom:1px solid var(--line)}.log td:last-child{color:var(--red);font-weight:700}
+.badges span,.filters button{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:6px 14px;margin:0 8px 8px 0}
+.filters button{background:none;color:inherit;cursor:pointer;font:inherit}.filters button.on{border-color:var(--red);color:var(--red)}
+.filters input{padding:10px;width:100%;max-width:340px;margin-bottom:12px;background:none;color:inherit;border:1px solid var(--line);border-radius:8px;font:inherit}
+@media(max-width:760px){.top{grid-template-columns:1fr}}

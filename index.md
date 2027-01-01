@@ -114,3 +114,12 @@ description: A personal cybersecurity portfolio featuring CTF investigations, te
   </div>
 </section>
 
+
+<script id="filter-script">
+(function(){var cards=[].slice.call(document.querySelectorAll('.challenge-card'));if(!cards.length)return;
+var box=document.createElement('div');box.className='filters';var q=document.createElement('input');q.type='search';q.placeholder='Search writeups';q.setAttribute('aria-label','Search writeups');box.appendChild(q);box.appendChild(document.createElement('br'));
+var cat='all',n={all:cards.length};cards.forEach(function(c){var k=c.dataset.category;n[k]=(n[k]||0)+1});
+function show(){var t=q.value.toLowerCase();cards.forEach(function(c){c.hidden=!((cat==='all'||c.dataset.category===cat)&&c.textContent.toLowerCase().indexOf(t)>-1)})}
+Object.keys(n).forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=k+' ('+n[k]+')';if(k==='all')b.className='on';b.onclick=function(){cat=k;[].forEach.call(box.querySelectorAll('button'),function(x){x.className=x===b?'on':''});show()};box.appendChild(b)});
+q.oninput=show;var g=cards[0].parentNode;g.parentNode.insertBefore(box,g)})();
+</script>
