@@ -4,44 +4,6 @@ title: JIGUFY — CTF Portfolio
 description: A personal cybersecurity portfolio featuring CTF investigations, technical writeups, and hands-on problem solving from Netanix CTF.
 ---
 
-<section class="hero">
-  <div class="hero-kicker"><span class="status-dot"></span> CYBERSECURITY · CTF PORTFOLIO</div>
-  <div class="hero-brand">
-    <img class="hero-logo" src="{{ '/assets/img/mark.png' | relative_url }}" alt="JIGUFY logo">
-    <div class="hero-brand-copy">
-      <p class="hero-eyebrow">PERSONAL SECURITY RESEARCH &amp; CTF JOURNAL</p>
-      <h1>JIGUFY<span class="hero-period">.</span></h1>
-    </div>
-  </div>
-  <p class="hero-lede">Curiosity is the exploit. Sarthak Sharma, CTF player from Nepal.</p>
-  <p class="hero-sub">A collection of challenges, investigations, and technical discoveries — documenting the process behind the solve, not just the result.</p>
-  <div class="hero-actions">
-    <a class="button button-primary" href="#challenges">Explore challenges <span aria-hidden="true">↘</span></a>
-    <a class="button button-quiet" href="https://github.com/jigufy" target="_blank" rel="noopener">View GitHub <span aria-hidden="true">↗</span></a>
-  </div>
-  <div class="hero-footnote"><span>FEATURED COLLECTION</span><span>CHALLENGES FROM NETANIX CTF</span></div>
-</section>
-
-<section class="intro-strip" aria-label="About this portfolio">
-  <div class="intro-label">About</div>
-  <div class="intro-copy">
-    <h2>Learning by taking things apart.</h2>
-    <p>JIGUFY is a personal cybersecurity portfolio documenting hands-on CTF work, technical investigations, and the problem-solving behind each challenge. The collection spans web exploitation, digital forensics, OSINT, reverse engineering, cryptography, and steganography.</p>
-    <p>These challenges are from <strong>Netanix CTF</strong>. Each writeup is a record of the investigation: the evidence examined, the tools used, the dead ends, and the reasoning that moved the solve forward.</p>
-  </div>
-</section>
-
-<section class="block" id="results">
-<h2>Competition results</h2>
-<div class="results">
-<article><h3>0xV01D: The Final Exploit Qualifiers 2026</h3><p><strong>#1 player from Nepal</strong>, #180 individually, 1,911 points, 39 of 107 solved.</p><p>Team malalaisctfing: #132 worldwide, #2 in Nepal, 3,204.6 points.</p></article>
-<article><h3>Netanix CTF, 2026</h3><p><strong>#3 on the board</strong>, Master league.</p><p>123 challenges solved, 8 first bloods, 5 day longest streak, strongest at forensics.</p></article>
-<article><h3>Softwarica 24hr CTF</h3><p>Team /tmp/CTF, 16,690 total points.</p></article>
-</div></section>
-<section class="block" id="progress"><h2>Netanix progress by category</h2><ul class="bars"><li><span>Web Exploitation</span><meter min="0" max="21" value="21"></meter><b>21/21</b></li><li><span>Hardware</span><meter min="0" max="5" value="5"></meter><b>5/5</b></li><li><span>Networking</span><meter min="0" max="4" value="4"></meter><b>4/4</b></li><li><span>Mobile</span><meter min="0" max="3" value="3"></meter><b>3/3</b></li><li><span>Forensics</span><meter min="0" max="23" value="22"></meter><b>22/23</b></li><li><span>Cryptography</span><meter min="0" max="17" value="16"></meter><b>16/17</b></li><li><span>Reverse Engineering</span><meter min="0" max="19" value="15"></meter><b>15/19</b></li><li><span>Pwn</span><meter min="0" max="9" value="7"></meter><b>7/9</b></li><li><span>Misc</span><meter min="0" max="17" value="12"></meter><b>12/17</b></li><li><span>General</span><meter min="0" max="3" value="2"></meter><b>2/3</b></li><li><span>OSINT</span><meter min="0" max="16" value="10"></meter><b>10/16</b></li><li><span>Pentesting</span><meter min="0" max="5" value="2"></meter><b>2/5</b></li></ul></section>
-<section class="block" id="solves"><h2>Solved at 0xV01D</h2><details><summary>Cryptography (13)</summary><p>The Salt Cathedral / Passenger 625 / Quorum at Midnight / The Glass Relay / The Last Postmark / The Unreliable Archive / Escrow at Low Tide / Nonce Upon a Time / Short Changed / Lighthouse Keeper / Vending Machine / Clock Arithmetic / Layer Cake</p></details><details><summary>Misc (9)</summary><p>the loom / The Last Observatory / The Silent Frequency / cats ;) / The Misfiled Dispatch / The Last Groove / Night Shift Handover / The Impossible Barcode / Welcome to 0xV01D</p></details><details><summary>Reverse engineering (6)</summary><p>The Last Choir / The Blind Loom / Zugzwang / The Morrow Annex / Overclock Circuit / VOIDBREAKER</p></details><details><summary>Forensics (5)</summary><p>Carbon Copy / Canary in the Archive / Sector 33 Is Missing / After the Last Commit / Matryoshka</p></details><details><summary>Malware analysis (4)</summary><p>Midnight Loader / Root - 1 / Marionette / HonkLocker</p></details><details><summary>Mobile (2)</summary><p>Guardian Angel / Harbor Reader</p></details></section>
-<section class="block" id="certificates"><h2>Certificates</h2><div class="certs"><figure><a href="{{ '/assets/img/0xv01d.jpg' | relative_url }}"><img src="{{ '/assets/img/0xv01d.jpg' | relative_url }}" alt="0xV01D participation, December 2026" loading="lazy"></a><figcaption>0xV01D participation, December 2026</figcaption></figure><figure><a href="{{ '/assets/img/softwarica.jpg' | relative_url }}"><img src="{{ '/assets/img/softwarica.jpg' | relative_url }}" alt="Softwarica 24hr CTF participation, April 2026" loading="lazy"></a><figcaption>Softwarica 24hr CTF participation, April 2026</figcaption></figure><figure><a href="{{ '/assets/img/cereberus.jpg' | relative_url }}"><img src="{{ '/assets/img/cereberus.jpg' | relative_url }}" alt="Cereberus machine pwned certificate" loading="lazy"></a><figcaption>Cereberus machine pwned, December 2026</figcaption></figure></div></section>
-
 <section class="collection" id="challenges">
   <div class="section-heading">
     <div>
@@ -131,14 +93,3 @@ description: A personal cybersecurity portfolio featuring CTF investigations, te
   </div>
 </section>
 
-<section class="about-panel" id="about">
-  <div class="intro-label">Connect</div>
-  <div class="about-panel-main">
-    <h2>Find me around the internet<span class="hero-period">.</span></h2>
-    <p>Follow the work, explore the repositories, or connect through the profiles below.</p>
-    <div class="social-links">
-      <a href="https://www.linkedin.com/in/sarthak-sharma-86864b398/" target="_blank" rel="noopener"><span class="social-icon">in</span><span><strong>LinkedIn</strong><small>Connect professionally</small></span><b>↗</b></a>
-      <a href="https://github.com/jigufy" target="_blank" rel="noopener"><span class="social-icon social-github">⌘</span><span><strong>GitHub</strong><small>Explore projects and code</small></span><b>↗</b></a>
-    </div>
-  </div>
-</section>
