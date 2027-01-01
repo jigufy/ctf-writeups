@@ -90,6 +90,27 @@ description: A personal cybersecurity portfolio featuring CTF investigations, te
       <h3>Monday Mood V2</h3><p>The sequel extends the image investigation with a hidden archive and a second layer of file analysis.</p>
       <div class="card-meta"><span class="difficulty medium">MEDIUM</span><span>470 PTS</span></div><span class="card-arrow">↗</span>
     </a>
+    <a class="challenge-card" href="{{ '/one-way-bits/README.html' | relative_url }}" data-category="hardware">
+      <div class="card-top"><span class="card-index">16</span><span class="tag">HARDWARE</span></div>
+      <h3>One-Way Bits</h3><p>Work out what a SPI flash chip really stored.</p>
+      <div class="card-meta"><span class="difficulty">MEDIUM</span><span>595 PTS</span></div><span class="card-arrow">↗</span>
+    </a>
+    <a class="challenge-card" href="{{ '/bhulbhulaiya/README.html' | relative_url }}" data-category="pwn">
+      <div class="card-top"><span class="card-index">17</span><span class="tag">PWN</span></div>
+      <h3>Bhulbhulaiya</h3><p>A jump host full of decoys, and one real way to root.</p>
+      <div class="card-meta"><span class="difficulty">MEDIUM</span><span>600 PTS</span></div><span class="card-arrow">↗</span>
+    </a>
+    <a class="challenge-card" href="{{ '/orchardkit/README.html' | relative_url }}" data-category="forensics">
+      <div class="card-top"><span class="card-index">18</span><span class="tag">FORENSICS</span></div>
+      <h3>Orchardkit</h3><p>A tidied Git history that still holds its secret.</p>
+      <div class="card-meta"><span class="difficulty">DIFFICULTY UNLISTED</span><span>POINTS UNLISTED</span></div><span class="card-arrow">↗</span>
+    </a>
+    <a class="challenge-card" href="{{ '/softwarica-dns/README.html' | relative_url }}" data-category="misc">
+      <div class="card-top"><span class="card-index">19</span><span class="tag">MISC</span></div>
+      <h3>The Image Knows</h3><p>Follow metadata, source and hidden text to a custom decoder.</p>
+      <div class="card-meta"><span class="difficulty">DIFFICULTY UNLISTED</span><span>POINTS UNLISTED</span></div><span class="card-arrow">↗</span>
+    </a>
+    
   </div>
 </section>
 
