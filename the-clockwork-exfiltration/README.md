@@ -146,21 +146,6 @@ openssl enc -d -aes-256-ctr -K $KEY -iv $IV -in cipher.bin
 
 This prints the flag.
 
-## Full Solve Script
-
-```bash
-tshark -r capture.pcap -Y 'dns.flags.response==1 && dns.qry.name contains "cw-7f91"' \
-  -T fields -e dns.qry.name -e dns.txt | sort | cut -f2 | tr -d '\n' | base64 -d > key.bin
-
-tshark -r capture.pcap -Y "tcp.port==4444 && tcp.len>0" -T fields -e tcp.payload \
-  | tr -d '\n:' | xxd -r -p > cipher.bin
-
-IV=$(tshark -r capture.pcap -Y 'http.request.uri contains "handshake"' \
-  -T fields -e http.request.line | tr ',' '\n' | grep -i 'X-Session-IV' | awk '{print $2}' | tr -d '\r')
-
-openssl enc -d -aes-256-ctr -K $(xxd -p -c 256 key.bin) -iv $IV -in cipher.bin
-```
-
 ## Takeaways
 
 - Follow the shared identifier. The trace ID `cw-7f91` links the HTTP handshake to the DNS key fragments and separates them from the decoys. Correlation across protocols is the whole challenge.

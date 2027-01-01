@@ -126,12 +126,6 @@ The `token` parameter is URL-encoded. Decoding `%7B` as `{` and `%7D` as `}` giv
 NxCTF{REDACTED}
 ```
 
-## One-liner
-
-```bash
-grep ' 418 ' access.log | grep -oP 'token=\K[^ &]+' | python3 -c "import sys,urllib.parse as u; print(u.unquote(sys.stdin.read().strip()))"
-```
-
 ## Takeaways
 
 - Look for rarity, not content. In a synthetic or real log, noise is repetitive. A status code, user agent or path with a count of 1 is almost always the signal.
